@@ -12,7 +12,10 @@ class TestcontainersConfiguration {
     @Bean
     @ServiceConnection
     PostgreSQLContainer<?> postgresContainer() {
-        return new PostgreSQLContainer<>(DockerImageName.parse("postgres:latest"));
+        return new PostgreSQLContainer<>(DockerImageName.parse("postgres:15"))
+                .withDatabaseName("library_db")
+                .withUsername("library_user")
+                .withPassword("library_pass");
     }
 
 }
